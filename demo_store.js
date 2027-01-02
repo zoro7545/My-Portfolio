@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const KEY = "redline_portfolio_db_v1";
+  const KEY = "redline_portfolio_db_v2";
   const CATEGORIES = ["Snacks", "Drinks", "Smokes"];
   const PAYMENTS = ["Cash", "UPI", "Card"];
   const PS5_GTA6_RATE = 300;
@@ -88,64 +88,14 @@
       { id: 14, category: "Smokes", name: "Lighter", price: 20 },
     ];
 
-    const sessions = [
-      // 2 active demo sessions so the board looks alive immediately
-      {
-        id: 1, station_id: 3, station_name: "PS5 1", station_type: "ps5",
-        customer: "Aarav", phone: "", game: "GTA 6",
-        start_ts: now - 2540, end_ts: null, rate: 300,
-        time_charge: 0, food_total: 0, discount: 0, total: 0,
-        payment: "", status: "active", paused_at: null, paused_total: 0,
-      },
-      {
-        id: 2, station_id: 7, station_name: "PC 1", station_type: "pc",
-        customer: "Rohan", phone: "", game: "Valorant",
-        start_ts: now - 4920, end_ts: null, rate: 80,
-        time_charge: 0, food_total: 0, discount: 0, total: 0,
-        payment: "", status: "active", paused_at: null, paused_total: 0,
-      },
-    ];
-    const orders = [
-      { id: 1, session_id: 1, category: "Drinks", item_name: "Cold Coffee", price: 90, qty: 2 },
-      { id: 2, session_id: 2, category: "Snacks", item_name: "French Fries", price: 80, qty: 1 },
-    ];
-
-    // Add a few realistic closed sessions across the last 7 days for Daily Report charts
+    const sessions = [];
+    const orders = [];
     const dayStart = 5;
-    let sid = 3;
-    let oid = 3;
-    const sampleNames = ["Kabir", "Vikram", "Neha", "Siddharth", "Ananya", "Dev", "Priya", "Karan"];
-    for (let dAgo = 6; dAgo >= 0; dAgo--) {
-      const count = dAgo === 0 ? 3 : 2 + (dAgo % 3);
-      for (let i = 0; i < count; i++) {
-        const st = stations[(sid + i) % stations.length];
-        const gameList = GAMES[st.type];
-        const game = gameList[(sid + i) % gameList.length];
-        const rate = sessionRate(st.type, st.rate, game);
-        const mins = 45 + ((sid * 17 + i * 25) % 95);
-        const endTs = Math.min(now - 300, now - dAgo * 86400 - (count - i) * 3600);
-        const startTs = endTs - mins * 60;
-        const tc = calcTC(rate, mins * 60, 1);
-        const mItem = menu[(sid + i * 3) % menu.length];
-        const qty = 1 + (i % 2);
-        const food = mItem.price * qty;
-        sessions.push({
-          id: sid, station_id: st.id, station_name: st.name, station_type: st.type,
-          customer: sampleNames[(sid + i) % sampleNames.length], phone: "", game,
-          start_ts: startTs, end_ts: endTs, rate,
-          time_charge: tc, food_total: food, discount: 0, total: tc + food,
-          payment: PAYMENTS[(sid + i) % PAYMENTS.length], status: "closed",
-          paused_at: null, paused_total: 0,
-        });
-        orders.push({ id: oid++, session_id: sid, category: mItem.category, item_name: mItem.name, price: mItem.price, qty });
-        sid++;
-      }
-    }
 
     return {
       settings: { currency: "₹", round_min: 1, day_start: dayStart },
       stations, menu, sessions, orders,
-      nextIds: { station: 13, menu: 15, session: sid, order: oid },
+      nextIds: { station: 13, menu: 15, session: 1, order: 1 },
     };
   }
 
