@@ -96,6 +96,16 @@ section:hover,footer:hover{box-shadow:0 12px 28px #0b57a433}
 :root[data-theme="dark"]{--bg:#050b14}
 :root,:root:root[data-theme]{color-scheme:dark;--bg:#060b14;--card:#0f1b2e;--ink:#eaf2fc;--muted:#a9bad3;--line:#22344f;--red:#ff9f43;--on:#060b14}
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#060b14;--card:#0f1b2e;--ink:#eaf2fc;--muted:#a9bad3;--line:#22344f;--red:#ff9f43;--on:#060b14}
+.proj-banner{display:flex;align-items:center;justify-content:center;background:#0a0c13;border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.25rem 0 .9rem}
+.proj-banner img{max-height:84px;max-width:100%;object-fit:contain}
+.proj-desc{font-size:.95rem;margin:.4rem 0 .9rem;color:var(--ink)}
+.proj-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-ghost{display:inline-block;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:.45rem 1rem;font-weight:600;text-decoration:none;transition:transform .25s}
+.btn-ghost:hover{transform:translateY(-3px)}
+.proj-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.85rem;margin:1.1rem 0}
+.proj-tile{background:#0a0c13;border:1px solid var(--line);border-radius:10px;padding:.85rem .6rem;text-align:center}
+.proj-tile img{height:68px;max-width:100%;object-fit:contain;display:block;margin:0 auto .5rem}
+.proj-tile span{font-size:.85rem;color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -117,9 +127,16 @@ section:hover,footer:hover{box-shadow:0 12px 28px #0b57a433}
 <h2>Projects</h2>
 <div class="two">
 <article>
+<div class="proj-banner">
+<img src="assets/full_png.png" alt="Red Line Gaming Cafe Station Manager">
+</div>
 <h3>Red Line: gaming cafe management</h3>
-<p class="m">Python, PySide6, PostgreSQL</p>
-<a class="btn" href="#red-line">View project</a>
+<p class="m">Python, PostgreSQL, HTML, CSS, JavaScript</p>
+<p class="proj-desc">A live gaming cafe station manager with real-time timers, pause/resume billing, PS5 game-based pricing, food &amp; drink orders, printable receipts, and daily sales reports with charts.</p>
+<div class="proj-actions">
+<a class="btn" href="https://redline-pruthvi7545-9920.vercel.app" target="_blank" rel="noopener">Live demo</a>
+<a class="btn-ghost" href="#red-line">View details</a>
+</div>
 </article>
 <article>
 <h3>Data Structure Learning Studio</h3>
@@ -173,10 +190,23 @@ section:hover,footer:hover{box-shadow:0 12px 28px #0b57a433}
 <div class="page" id="red-line" hidden>
 <a class="btn" href="#home">Back to portfolio</a>
 <section>
+<div class="proj-banner" style="padding:1.4rem">
+<img src="assets/full_png.png" alt="Red Line logo" style="max-height:110px">
+</div>
 <h2>Red Line: gaming cafe management</h2>
-<p class="m">Python, PySide6, PostgreSQL</p>
-<p><strong>How it works:</strong> the PySide6 desktop interface is where the cafe’s player sessions, food orders and daily earnings are managed, with PostgreSQL as the database.</p>
-<ul><li>Built a desktop app to manage gaming cafe operations.</li><li>Designed it to handle player sessions, food orders and daily earnings.</li><li>Gained experience in database integration and application development.</li><li>Experimented with connecting desktop and mobile apps through APIs.</li></ul>
+<p class="m">Python, PostgreSQL, HTML, CSS, JavaScript</p>
+<p><strong>How it works:</strong> manages pool tables, PS5 consoles, car simulators, and gaming PCs with live session timers, pause/resume tracking, food &amp; drink orders, automatic billing, receipts, and a daily sales dashboard with hourly and 7-day charts. Available as both a desktop app and a live web dashboard.</p>
+<div class="proj-gallery">
+<div class="proj-tile"><img src="assets/pool_table_on.png" alt="Pool Table"><span>Pool Tables</span></div>
+<div class="proj-tile"><img src="assets/ps5_on.png" alt="PS5 Console"><span>PS5 Consoles</span></div>
+<div class="proj-tile"><img src="assets/car_simulator_on.png" alt="Car Simulator"><span>Car Simulators</span></div>
+<div class="proj-tile"><img src="assets/gaming_pc_on.png" alt="Gaming PC"><span>Gaming PCs</span></div>
+</div>
+<ul><li>Built both a desktop app and an interactive web dashboard for gaming cafe operations.</li><li>Live timers, pause/resume breaks, automatic rounding, and PS5 game-based pricing (GTA 6 vs other games).</li><li>Food &amp; drink ordering (Snacks, Drinks, Smokes) with per-session order tracking and percentage discounts.</li><li>Daily sales report with revenue charts, payment breakdowns, printable receipts, and CSV export.</li></ul>
+<div class="proj-actions" style="margin-top:1.25rem">
+<a class="btn" href="https://redline-pruthvi7545-9920.vercel.app" target="_blank" rel="noopener">Open Red Line (Live)</a>
+<a class="btn-ghost" href="https://github.com/zoro7545/My-Portfolio/tree/Redline" target="_blank" rel="noopener">View source on GitHub</a>
+</div>
 </section>
 </div>
 <div class="page" id="data-studio" hidden>
