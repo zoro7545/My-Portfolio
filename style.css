@@ -765,3 +765,65 @@ html, body {
 }
 .toast.bad { background: var(--red); color: #fff; }
 .toast[hidden] { display: none; }
+
+/* Watermark (subtle, non-interactive) */
+.rl-watermark {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='180' y='110' text-anchor='middle' dominant-baseline='middle' transform='rotate(-26 180 110)' font-family='Segoe UI, system-ui, sans-serif' font-size='20' font-weight='700' letter-spacing='1.5' fill='%23eef0fa' fill-opacity='0.055'%3EPruthviraj S Bhille%3C/text%3E%3C/svg%3E");
+}
+
+/* Sticky bottom layout & footer */
+body {
+  display: flex;
+  flex-direction: column;
+}
+.rl-main {
+  width: 100%;
+  flex: 1;
+}
+.rl-footer {
+  margin-top: 24px;
+  padding: 14px 24px;
+  background: linear-gradient(90deg, #1b0a14 0%, var(--panel) 50%, #101425 100%);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+.rl-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rl-footer-brand {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+.rl-footer-sep { color: var(--border); }
+.rl-footer strong { color: var(--text); font-weight: 700; }
+.rl-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rl-footer-links a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+.rl-footer-links a:hover {
+  text-decoration: underline;
+}
